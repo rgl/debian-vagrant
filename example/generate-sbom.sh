@@ -9,7 +9,7 @@ SYFT_VERSION='1.51.1'
 
 # see https://github.com/anchore/grype/releases
 # renovate: datasource=github-releases depName=anchore/grype
-GRYPE_VERSION='0.118.0'
+GRYPE_VERSION='0.122.1'
 
 # download and install syft.
 if ! command -v syft >/dev/null 2>&1; then
