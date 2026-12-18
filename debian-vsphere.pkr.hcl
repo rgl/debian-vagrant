@@ -67,6 +67,12 @@ variable "vsphere_network" {
   default = env("VSPHERE_VLAN")
 }
 
+variable "vsphere_ip_wait_address" {
+  type        = string
+  default     = env("VSPHERE_IP_WAIT_ADDRESS")
+  description = "IP CIDR which guests will use to reach the host. see https://github.com/hashicorp/packer/blob/ff5b55b560095ca88421d3f1ad8b8a66646b7ab6/builder/vsphere/common/step_http_ip_discover.go#L32"
+}
+
 source "vsphere-iso" "debian-uefi-amd64" {
   vm_name        = "debian-${var.version}-uefi-amd64"
   http_directory = "."
@@ -89,6 +95,7 @@ source "vsphere-iso" "debian-uefi-amd64" {
     network      = var.vsphere_network
     network_card = "vmxnet3"
   }
+  ip_wait_address     = var.vsphere_ip_wait_address
   convert_to_template = true
   firmware            = "efi"
   RAM                 = 2 * 1024

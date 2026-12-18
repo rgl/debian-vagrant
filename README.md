@@ -232,6 +232,7 @@ export VSPHERE_TEMPLATE_NAME="$VSPHERE_TEMPLATE_FOLDER/debian-13-uefi-amd64"
 export VSPHERE_VM_FOLDER='test'
 export VSPHERE_VM_NAME='debian-vagrant-example'
 export VSPHERE_VLAN='packer'
+export VSPHERE_IP_WAIT_ADDRESS='0.0.0.0/0'
 # set the credentials that the guest will use
 # to connect to this host smb share.
 # NB you should create a new local user named _vagrant_share
